@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UFRAG — Be Fragrant Soul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e0d0b;
+  --gold: #c9a84c;
+  --gold2: #e8d5a3;
+  --red: #c9494a;
+  --cream: #faf8f4;
+  --muted: #7a6f62;
+  --border: rgba(201,168,76,0.2);
+  --glass: rgba(14,13,11,0.85);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:0.4;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(to bottom,rgba(14,13,11,0.95),transparent);
+  backdrop-filter:blur(2px);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:22px;font-weight:400;
+  color:var(--cream);letter-spacing:1px;
+}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(250,248,244,0.6);text-decoration:none;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-wa{
+  background:transparent;border:0.5px solid var(--border);
+  padding:8px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .3s;text-decoration:none;
+}
+.nav-wa:hover{background:var(--gold);color:var(--ink)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:120px 40px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-orb{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:5px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:24px;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(60px,10vw,110px);font-weight:300;line-height:0.95;
+  letter-spacing:-2px;margin-bottom:12px;
+  opacity:0;animation:fadeUp .8s .4s forwards;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-title .red{color:var(--red)}
+.hero-sub{
+  font-size:15px;color:rgba(250,248,244,0.5);max-width:480px;
+  line-height:1.8;margin-bottom:48px;
+  opacity:0;animation:fadeUp .8s .6s forwards;
+}
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .8s forwards;
+}
+.btn-primary{
+  background:var(--gold);color:var(--ink);
+  border:none;padding:14px 36px;
+  font-family:'DM Sans',sans-serif;font-size:12px;
+  font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;color:var(--cream);
+  border:0.5px solid rgba(250,248,244,0.25);
+  padding:14px 36px;font-family:'DM Sans',sans-serif;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{
+  position:absolute;bottom:40px;
+  font-size:10px;letter-spacing:3px;color:rgba(250,248,244,0.3);
+  text-transform:uppercase;animation:pulse 2s infinite;
+}
+
+/* ── MARQUEE STRIP ── */
+.marquee-wrap{
+  background:var(--gold);overflow:hidden;padding:12px 0;
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap;
+}
+.marquee-item{
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;
+  color:var(--ink);padding:0 32px;flex-shrink:0;
+}
+.marquee-dot{color:rgba(14,13,11,0.4)}
+
+/* ── SECTION BASE ── */
+section{padding:100px 40px}
+.container{max-width:1100px;margin:0 auto}
+.section-label{
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,5vw,58px);font-weight:300;
+  line-height:1.1;margin-bottom:24px;
+}
+.section-title em{font-style:italic;color:rgba(250,248,244,0.4)}
+.gold-rule{width:48px;height:1px;background:var(--gold);margin-bottom:32px}
+
+/* ── PRODUCTS ── */
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px;background:var(--border);margin-top:60px;
+}
+.prod-card{
+  background:var(--ink);padding:40px 32px;
+  position:relative;overflow:hidden;
+  transition:background .4s;cursor:default;
+}
+.prod-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(201,168,76,0.06),transparent 60%);
+  opacity:0;transition:opacity .4s;
+}
+.prod-card:hover{background:#141210}
+.prod-card:hover::before{opacity:1}
+.prod-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:80px;font-weight:300;color:rgba(201,168,76,0.08);
+  position:absolute;top:-10px;right:20px;line-height:1;
+  font-style:italic;pointer-events:none;
+}
+.prod-type{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;
+  color:var(--gold);margin-bottom:12px;
+}
+.prod-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:400;font-style:italic;
+  margin-bottom:16px;line-height:1.1;
+}
+.prod-desc{font-size:13px;color:rgba(250,248,244,0.55);line-height:1.7;margin-bottom:20px}
+.prod-accords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.accord{
+  font-size:10px;padding:4px 12px;
+  border:0.5px solid var(--border);color:rgba(250,248,244,0.5);
+}
+.prod-price{
+  font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;
+  color:var(--gold);margin-bottom:4px;
+}
+.prod-size{font-size:11px;color:rgba(250,248,244,0.3);letter-spacing:1px}
+
+/* ── BOTTLE VISUAL ── */
+.bottle-visual{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:16px;padding:40px 0 20px;
+}
+.bottle{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  opacity:0;animation:fadeUp 1s forwards;
+}
+.bottle:nth-child(2){animation-delay:.2s}
+.bottle:nth-child(3){animation-delay:.4s}
+.b-cap{
+  width:22px;height:18px;background:var(--ink);
+  border:0.5px solid rgba(201,168,76,0.4);
+  border-radius:2px 2px 0 0;
+}
+.b-neck{width:10px;height:8px;background:rgba(201,168,76,0.15);border:0.5px solid var(--border)}
+.b-body{
+  width:44px;height:80px;border:0.5px solid rgba(201,168,76,0.3);
+  border-radius:2px;display:flex;align-items:flex-end;
+  overflow:hidden;position:relative;
+}
+.b-fill{width:100%;transition:height .5s}
+.b-label-wrap{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:38px;height:28px;background:rgba(250,248,244,0.9);
+  display:flex;align-items:center;justify-content:center;
+}
+.b-label-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:7px;color:var(--ink);text-align:center;line-height:1.2;
+}
+.b-label-text span{color:var(--red);font-size:8px}
+.bottle-name{
+  font-family:'Cinzel',serif;font-size:7px;letter-spacing:1.5px;
+  color:var(--gold);margin-top:8px;text-align:center;
+}
+
+/* ── ORDER FORM ── */
+#order{background:#0b0a08}
+.order-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;
+}
+.order-info p{font-size:14px;color:rgba(250,248,244,0.5);line-height:1.8;margin-bottom:32px}
+.trust-items{display:flex;flex-direction:column;gap:12px}
+.trust-item{display:flex;align-items:center;gap:12px}
+.trust-icon{
+  width:32px;height:32px;border:0.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;color:var(--gold);
+}
+.trust-text{font-size:12px;color:rgba(250,248,244,0.5);letter-spacing:0.5px}
+
+.order-form{display:flex;flex-direction:column;gap:0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:2.5px;
+  color:var(--gold);text-transform:uppercase;
+}
+.field input,.field select,.field textarea{
+  background:transparent;
+  border:none;border-bottom:0.5px solid rgba(201,168,76,0.3);
+  padding:10px 0;color:var(--cream);font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:300;outline:none;transition:border-color .3s;
+  width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-bottom-color:var(--gold);
+}
+.field select{cursor:pointer}
+.field select option{background:var(--ink);color:var(--cream)}
+.field textarea{resize:none;height:80px}
+.prod-selector{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:16px;
+}
+.prod-toggle{
+  border:0.5px solid rgba(201,168,76,0.2);padding:12px;
+  cursor:pointer;transition:all .3s;
+  display:flex;flex-direction:column;gap:4px;
+  background:transparent;color:var(--cream);font-family:'DM Sans',sans-serif;
+  text-align:left;
+}
+.prod-toggle.active{border-color:var(--gold);background:rgba(201,168,76,0.06)}
+.prod-toggle-name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;
+}
+.prod-toggle-price{font-size:10px;color:var(--gold);letter-spacing:1px}
+.qty-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.qty-label{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:2.5px;color:var(--gold);
+}
+.qty-ctrl{display:flex;align-items:center;gap:0}
+.qty-btn{
+  width:32px;height:32px;border:0.5px solid var(--border);
+  background:transparent;color:var(--cream);font-size:16px;
+  cursor:pointer;transition:all .2s;
+}
+.qty-btn:hover{background:rgba(201,168,76,0.1);border-color:var(--gold)}
+.qty-display{
+  width:40px;height:32px;border-top:0.5px solid var(--border);
+  border-bottom:0.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+.order-total{
+  padding:16px 0;border-top:0.5px solid var(--border);
+  margin-bottom:24px;
+}
+.total-row{display:flex;justify-content:space-between;align-items:center}
+.total-label{font-size:12px;color:rgba(250,248,244,0.4);letter-spacing:1px}
+.total-amount{
+  font-family:'Cormorant Garamond',serif;font-size:28px;
+  font-weight:300;color:var(--gold);
+}
+.submit-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-wa{
+  flex:1;background:#25d366;color:#fff;border:none;
+  padding:16px;font-family:'DM Sans',sans-serif;font-size:12px;
+  font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;display:flex;align-items:center;
+  justify-content:center;gap:8px;
+}
+.btn-wa:hover{background:#20b858;transform:translateY(-2px)}
+.btn-save{
+  background:transparent;color:var(--cream);
+  border:0.5px solid rgba(250,248,244,0.2);
+  padding:16px 24px;font-family:'DM Sans',sans-serif;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+}
+.btn-save:hover{border-color:var(--gold);color:var(--gold)}
+.form-note{
+  font-size:11px;color:rgba(250,248,244,0.25);
+  margin-top:12px;line-height:1.6;letter-spacing:0.3px;
+}
+
+/* ── SUCCESS TOAST ── */
+.toast{
+  position:fixed;bottom:30px;right:30px;z-index:500;
+  background:var(--gold);color:var(--ink);
+  padding:16px 24px;font-size:13px;font-weight:500;
+  transform:translateY(100px);opacity:0;
+  transition:all .4s;pointer-events:none;
+  max-width:320px;line-height:1.5;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── FOOTER ── */
+footer{
+  border-top:0.5px solid var(--border);
+  padding:48px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:24px;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:20px;color:var(--cream);
+}
+.footer-logo span{color:var(--red)}
+.footer-copy{font-size:11px;color:rgba(250,248,244,0.25);letter-spacing:1px}
+.footer-links{display:flex;gap:24px}
+.footer-links a{
+  font-size:11px;letter-spacing:1.5px;color:rgba(250,248,244,0.35);
+  text-decoration:none;transition:color .3s;text-transform:uppercase;
+}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:0.3}50%{opacity:0.7}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── CSV DOWNLOAD MODAL ── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(14,13,11,0.92);
+  z-index:200;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-bg.open{display:flex}
+.modal-box{
+  background:#141210;border:0.5px solid var(--border);
+  padding:48px;max-width:500px;width:90%;
+  position:relative;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:transparent;border:none;color:rgba(250,248,244,0.4);
+  font-size:20px;cursor:pointer;
+}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:28px;margin-bottom:8px;color:var(--cream);
+}
+.modal-sub{font-size:12px;color:rgba(250,248,244,0.4);margin-bottom:24px;line-height:1.6}
+.modal-orders{
+  max-height:200px;overflow-y:auto;
+  border:0.5px solid var(--border);padding:12px;margin-bottom:24px;
+  font-size:12px;color:rgba(250,248,244,0.6);line-height:1.8;
+}
+.modal-btns{display:flex;gap:12px}
+
+/* ── GOOGLE SHEETS SETUP ── */
+.gs-setup{
+  background:#0b0a08;border:0.5px solid var(--border);
+  padding:32px;margin-top:60px;
+}
+.gs-title{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:22px;margin-bottom:8px;
+}
+.gs-steps{display:flex;flex-direction:column;gap:0;margin-top:16px}
+.gs-step{
+  display:flex;gap:16px;padding:14px 0;
+  border-bottom:0.5px solid rgba(201,168,76,0.1);
+}
+.gs-step:last-child{border-bottom:none}
+.gs-num{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:22px;color:var(--gold);flex-shrink:0;width:28px;
+}
+.gs-text{font-size:12px;color:rgba(250,248,244,0.55);line-height:1.7}
+.gs-text strong{color:var(--gold);font-weight:400}
+.gs-url-input{
+  background:transparent;border:0.5px solid var(--border);
+  padding:10px 14px;color:var(--cream);font-family:'DM Sans',sans-serif;
+  font-size:12px;width:100%;margin-top:8px;outline:none;
+}
+.gs-url-input:focus{border-color:var(--gold)}
+.btn-sm{
+  background:var(--gold);color:var(--ink);border:none;
+  padding:10px 20px;font-size:11px;letter-spacing:1.5px;font-weight:500;
+  text-transform:uppercase;cursor:pointer;margin-top:8px;font-family:'DM Sans',sans-serif;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+  section{padding:80px 20px}
+  .order-grid{grid-template-columns:1fr;gap:48px}
+  .form-row{grid-template-columns:1fr}
+  .prod-selector{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center;padding:32px 20px}
+  .hero{padding:100px 24px 60px}
+  .hero-title{letter-spacing:-1px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>U</span>frag</div>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#story">Story</a></li>
+  </ul>
+  <a href="#order" class="nav-wa">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb"></div>
+  <div class="hero-eyebrow">Karachi · Artisan Fragrance · Est. 2025</div>
+  <h1 class="hero-title">
+    <span class="red">U</span>frag<br>
+    <em>Be Fragrant Soul</em>
+  </h1>
+  <p class="hero-sub">Handcrafted hybrid, tribrid &amp; quadbrid blends — built from premium oils, pure ethanol, and obsessive attention to accord.</p>
+  <div class="hero-btns">
+    <a href="#collection" class="btn-primary">Explore Collection</a>
+    <a href="#order" class="btn-outline">Order Now →</a>
+  </div>
+  <div class="hero-scroll">↓ Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Hybrid Blends <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Tribrid Accords <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Quadbrid Formula <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Premium Oils <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Cash on Delivery <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">All Pakistan <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Karachi Made <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Be Fragrant Soul <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Hybrid Blends <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Tribrid Accords <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Quadbrid Formula <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Premium Oils <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Cash on Delivery <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">All Pakistan <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Karachi Made <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Be Fragrant Soul <span class="marquee-dot">·</span></span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="container">
+    <div class="section-label">The Collection</div>
+    <h2 class="section-title">Blends born from <em>precision</em></h2>
+    <div class="gold-rule"></div>
+
+    <!-- Bottle visuals -->
+    <div class="bottle-visual" aria-hidden="true">
+      <div class="bottle">
+        <div class="b-cap"></div>
+        <div class="b-neck"></div>
+        <div class="b-body" style="background:rgba(200,220,255,0.04)">
+          <div class="b-fill" style="height:70%;background:rgba(180,210,255,0.15)"></div>
+          <div class="b-label-wrap"><div class="b-label-text"><span>U</span>frag<br>No.01</div></div>
+        </div>
+        <div class="bottle-name">Serenade Bleue</div>
+      </div>
+      <div class="bottle" style="animation-delay:.15s">
+        <div class="b-cap" style="width:26px;height:22px"></div>
+        <div class="b-neck"></div>
+        <div class="b-body" style="width:52px;height:92px;background:rgba(100,50,0,0.08)">
+          <div class="b-fill" style="height:60%;background:rgba(180,100,20,0.2)"></div>
+          <div class="b-label-wrap" style="width:44px"><div class="b-label-text"><span>U</span>frag<br>No.02</div></div>
+        </div>
+        <div class="bottle-name">Torino Noir</div>
+      </div>
+      <div class="bottle" style="animation-delay:.3s">
+        <div class="b-cap"></div>
+        <div class="b-neck"></div>
+        <div class="b-body" style="background:rgba(0,60,20,0.06)">
+          <div class="b-fill" style="height:80%;background:rgba(50,150,80,0.12)"></div>
+          <div class="b-label-wrap"><div class="b-label-text"><span>U</span>frag<br>No.03</div></div>
+        </div>
+        <div class="bottle-name">Verde Milano</div>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      <div class="prod-card">
+        <div class="prod-num">01</div>
+        <div class="prod-type">Tribrid · Floral Woody</div>
+        <div class="prod-name">Serenade Bleue</div>
+        <p class="prod-desc">Cool blue florals over cedarwood — a daylight signature with effortless projection and a clean white musk drydown. Daytime elegance, understated and lasting.</p>
+        <div class="prod-accords">
+          <span class="accord">Blue Iris</span>
+          <span class="accord">Cedarwood</span>
+          <span class="accord">White Musk</span>
+          <span class="accord">Aquatic</span>
+        </div>
+        <div class="prod-price">Rs 1,800</div>
+        <div class="prod-size">30 ml · Eau de Parfum</div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-num">02</div>
+        <div class="prod-type">Quadbrid · Oriental Smoky</div>
+        <div class="prod-name">Torino Noir</div>
+        <p class="prod-desc">Smoked oud meets amber resin — rich, commanding, unmistakable. A leather drydown that commands a room. For evenings that deserve to be remembered.</p>
+        <div class="prod-accords">
+          <span class="accord">Smoked Oud</span>
+          <span class="accord">Amber Resin</span>
+          <span class="accord">Leather</span>
+          <span class="accord">Dark Musk</span>
+        </div>
+        <div class="prod-price">Rs 2,200</div>
+        <div class="prod-size">30 ml · Eau de Parfum</div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-num">03</div>
+        <div class="prod-type">Hybrid · Fresh Citrus</div>
+        <div class="prod-name">Verde Milano</div>
+        <p class="prod-desc">Sun-drenched bergamot and green vetiver — an effortless casual wear for the workday and weekend alike. Light, confident, always appropriate.</p>
+        <div class="prod-accords">
+          <span class="accord">Bergamot</span>
+          <span class="accord">Vetiver</span>
+          <span class="accord">Green Tea</span>
+        </div>
+        <div class="prod-price">Rs 1,600</div>
+        <div class="prod-size">30 ml · Eau de Parfum</div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-num">✦</div>
+        <div class="prod-type">Bespoke · Your Signature</div>
+        <div class="prod-name">Custom Blend</div>
+        <p class="prod-desc">Describe your dream scent and we'll craft it from scratch. Your name, your story, your formula. The most personal fragrance you'll ever wear.</p>
+        <div class="prod-accords">
+          <span class="accord">Fully Custom</span>
+          <span class="accord">Any Family</span>
+          <span class="accord">Your Name</span>
+        </div>
+        <div class="prod-price">From Rs 2,500</div>
+        <div class="prod-size">30 ml · Custom EDP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section id="order">
+  <div class="container">
+    <div class="order-grid">
+      <div class="order-info">
+        <div class="section-label">Place Your Order</div>
+        <h2 class="section-title">Ready to wear <em>your story?</em></h2>
+        <div class="gold-rule"></div>
+        <p>Fill the form — your order lands directly in our WhatsApp AND is logged automatically. Cash on delivery across all of Pakistan.</p>
+        <div class="trust-items">
+          <div class="trust-item">
+            <div class="trust-icon">🚚</div>
+            <div class="trust-text">Cash on delivery · All Pakistan · 2–4 days</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">✦</div>
+            <div class="trust-text">Premium oils · Ethanol base · Enhancer blended</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">↩</div>
+            <div class="trust-text">Sealed bottles only · 3-day return window</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">💬</div>
+            <div class="trust-text">WhatsApp confirmation within 2 hours</div>
+          </div>
+        </div>
+
+        <!-- Google Sheets Setup Panel -->
+        <div class="gs-setup">
+          <div class="gs-title">⚙ Google Sheets Integration</div>
+          <p style="font-size:12px;color:rgba(250,248,244,0.4);margin-bottom:4px">Paste your Apps Script Web App URL below to auto-log every order to Google Sheets.</p>
+          <div class="gs-steps">
+            <div class="gs-step">
+              <div class="gs-num">1</div>
+              <div class="gs-text">Open <strong>Google Sheets</strong> → Extensions → Apps Script. Paste the script from the instructions below and click Deploy → Web App. Set access to <strong>"Anyone"</strong>.</div>
+            </div>
+            <div class="gs-step">
+              <div class="gs-num">2</div>
+              <div class="gs-text">Copy the <strong>Web App URL</strong> and paste it here:</div>
+            </div>
+            <div class="gs-step" style="flex-direction:column;gap:8px">
+              <input class="gs-url-input" id="gsUrl" placeholder="https://script.google.com/macros/s/YOUR_ID/exec" />
+              <button class="btn-sm" onclick="saveGsUrl()">Save URL</button>
+              <div id="gsStatus" style="font-size:11px;color:rgba(250,248,244,0.3);margin-top:4px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER FORM -->
+      <div>
+        <form class="order-form" id="orderForm" onsubmit="return false">
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" id="custName" placeholder="Your name" required>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Phone / WhatsApp *</label>
+              <input type="tel" id="custPhone" placeholder="03XX XXXXXXX" required>
+            </div>
+            <div class="field">
+              <label>City *</label>
+              <input type="text" id="custCity" placeholder="Karachi" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Delivery Address *</label>
+            <input type="text" id="custAddress" placeholder="House / Flat, Street, Area" required>
+          </div>
+
+          <div class="section-label" style="margin-bottom:12px">Select Product *</div>
+          <div class="prod-selector" id="prodSelector">
+            <button type="button" class="prod-toggle active" data-product="Serenade Bleue" data-price="1800" onclick="selectProd(this)">
+              <span class="prod-toggle-name">Serenade Bleue</span>
+              <span class="prod-toggle-price">Rs 1,800 · Tribrid</span>
+            </button>
+            <button type="button" class="prod-toggle" data-product="Torino Noir" data-price="2200" onclick="selectProd(this)">
+              <span class="prod-toggle-name">Torino Noir</span>
+              <span class="prod-toggle-price">Rs 2,200 · Quadbrid</span>
+            </button>
+            <button type="button" class="prod-toggle" data-product="Verde Milano" data-price="1600" onclick="selectProd(this)">
+              <span class="prod-toggle-name">Verde Milano</span>
+              <span class="prod-toggle-price">Rs 1,600 · Hybrid</span>
+            </button>
+            <button type="button" class="prod-toggle" data-product="Custom Blend" data-price="2500" onclick="selectProd(this)">
+              <span class="prod-toggle-name">Custom Blend</span>
+              <span class="prod-toggle-price">From Rs 2,500</span>
+            </button>
+          </div>
+
+          <div class="qty-row">
+            <span class="qty-label">Quantity</span>
+            <div class="qty-ctrl">
+              <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+              <div class="qty-display" id="qtyDisplay">1</div>
+              <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Special Instructions</label>
+            <textarea id="custNote" placeholder="Bespoke blend details, gift wrapping, allergies, etc."></textarea>
+          </div>
+
+          <div class="order-total">
+            <div class="total-row">
+              <span class="total-label">Order Total</span>
+              <span class="total-amount" id="totalDisplay">Rs 1,800</span>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="button" class="btn-wa" onclick="submitOrder()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Send via WhatsApp
+            </button>
+            <button type="button" class="btn-save" onclick="showExportModal()">↓ Export CSV</button>
+          </div>
+          <p class="form-note">Submitting opens WhatsApp with your order pre-filled. If Google Sheets URL is saved, your order is also logged automatically.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="container">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">Chemistry + <em>Soul</em></h2>
+    <div class="gold-rule"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:800px">
+      <div>
+        <p style="font-size:14px;color:rgba(250,248,244,0.55);line-height:1.9">UFRAG was born from a simple obsession — the belief that a great fragrance is not just something you wear, it is something you become. Every blend is hand-crafted in Karachi from premium imported oils, ethanol base, and calibrated enhancers.</p>
+      </div>
+      <div>
+        <p style="font-size:14px;color:rgba(250,248,244,0.55);line-height:1.9">We blend in small batches — hybrid, tribrid, and quadbrid formulas that layer base, heart, head, and enhancer accords into something wholly original. No mass production. No compromise. Just scent with intention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>U</span>frag</div>
+  <div class="footer-copy">© 2025 UFRAG · Be Fragrant Soul · Karachi, Pakistan</div>
+  <div class="footer-links">
+    <a href="#collection">Collection</a>
+    <a href="#order">Order</a>
+    <a href="#story">Story</a>
+  </div>
+</footer>
+
+<!-- EXPORT MODAL -->
+<div class="modal-bg" id="exportModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Export Orders</div>
+    <div class="modal-sub">Download all orders collected this session as a CSV file. Open in Excel and paste into your UFRAG Business Tracker.</div>
+    <div class="modal-orders" id="modalOrderList">No orders yet this session.</div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="downloadCSV()">↓ Download CSV</button>
+      <button class="btn-outline" onclick="closeModal()" style="padding:12px 24px">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+const UFRAG_WA = '923XXXXXXXXX'; // ← REPLACE with your WhatsApp number (intl format, no +)
+let selectedProduct = 'Serenade Bleue';
+let selectedPrice   = 1800;
+let qty             = 1;
+let orders          = JSON.parse(localStorage.getItem('ufrag_orders') || '[]');
+let gsUrl           = localStorage.getItem('ufrag_gs_url') || '';
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+window.onload = () => {
+  if (gsUrl) {
+    document.getElementById('gsUrl').value = gsUrl;
+    document.getElementById('gsStatus').textContent = '✓ Google Sheets URL saved';
+  }
+  updateTotal();
+};
+
+// ── PRODUCT SELECT ─────────────────────────────────────────────────────────
+function selectProd(btn) {
+  document.querySelectorAll('.prod-toggle').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedProduct = btn.dataset.product;
+  selectedPrice   = parseInt(btn.dataset.price);
+  updateTotal();
+}
+
+// ── QTY ────────────────────────────────────────────────────────────────────
+function changeQty(delta) {
+  qty = Math.max(1, Math.min(10, qty + delta));
+  document.getElementById('qtyDisplay').textContent = qty;
+  updateTotal();
+}
+
+function updateTotal() {
+  const t = selectedPrice * qty;
+  document.getElementById('totalDisplay').textContent =
+    'Rs ' + t.toLocaleString();
+}
+
+// ── GOOGLE SHEETS URL SAVE ─────────────────────────────────────────────────
+function saveGsUrl() {
+  const val = document.getElementById('gsUrl').value.trim();
+  if (!val.startsWith('https://script.google.com')) {
+    document.getElementById('gsStatus').textContent = '⚠ Please paste a valid Apps Script URL';
+    return;
+  }
+  gsUrl = val;
+  localStorage.setItem('ufrag_gs_url', gsUrl);
+  document.getElementById('gsStatus').textContent = '✓ Saved! Orders will now auto-log to Google Sheets.';
+}
+
+// ── SUBMIT ORDER ───────────────────────────────────────────────────────────
+function submitOrder() {
+  const name    = document.getElementById('custName').value.trim();
+  const phone   = document.getElementById('custPhone').value.trim();
+  const city    = document.getElementById('custCity').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const note    = document.getElementById('custNote').value.trim();
+
+  if (!name || !phone || !city || !address) {
+    showToast('Please fill all required fields ✦');
+    return;
+  }
+
+  const orderId = 'ORD-' + String(orders.length + 1).padStart(3, '0');
+  const date    = new Date().toLocaleDateString('en-PK', {day:'2-digit',month:'short',year:'numeric'});
+  const total   = selectedPrice * qty;
+
+  const order = { orderId, date, name, phone, city, address,
+                  product: selectedProduct, qty, unitPrice: selectedPrice,
+                  total, note, status: 'Pending' };
+
+  // 1. Save locally
+  orders.push(order);
+  localStorage.setItem('ufrag_orders', JSON.stringify(orders));
+
+  // 2. Send to Google Sheets (if URL saved)
+  if (gsUrl) {
+    fetch(gsUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(order)
+    }).catch(() => {});
+  }
+
+  // 3. Open WhatsApp with pre-filled message
+  const msg = encodeURIComponent(
+    `🛒 *NEW ORDER — UFRAG*\n\n` +
+    `*Order ID:* ${orderId}\n` +
+    `*Date:* ${date}\n\n` +
+    `*Customer:* ${name}\n` +
+    `*Phone:* ${phone}\n` +
+    `*City:* ${city}\n` +
+    `*Address:* ${address}\n\n` +
+    `*Product:* ${selectedProduct} (30ml)\n` +
+    `*Qty:* ${qty}\n` +
+    `*Unit Price:* Rs ${selectedPrice.toLocaleString()}\n` +
+    `*Total:* Rs ${total.toLocaleString()}\n` +
+    `*Payment:* Cash on Delivery\n` +
+    (note ? `\n*Notes:* ${note}` : '') +
+    `\n\n_Sent via UFRAG website_`
+  );
+
+  window.open(`https://wa.me/${UFRAG_WA}?text=${msg}`, '_blank');
+  showToast(`Order ${orderId} sent to WhatsApp${gsUrl ? ' & logged to Google Sheets' : ''} ✓`);
+  document.getElementById('orderForm').reset();
+  qty = 1;
+  document.getElementById('qtyDisplay').textContent = '1';
+  document.querySelectorAll('.prod-toggle').forEach((b,i) => b.classList.toggle('active', i===0));
+  selectedProduct = 'Serenade Bleue'; selectedPrice = 1800;
+  updateTotal();
+}
+
+// ── EXPORT CSV ─────────────────────────────────────────────────────────────
+function showExportModal() {
+  const list = document.getElementById('modalOrderList');
+  if (!orders.length) {
+    list.textContent = 'No orders yet this session.';
+  } else {
+    list.innerHTML = orders.map(o =>
+      `<div style="padding:4px 0;border-bottom:0.5px solid rgba(201,168,76,0.1)">
+        <strong style="color:var(--gold)">${o.orderId}</strong> · ${o.name} · ${o.product} ×${o.qty} · <strong>Rs ${o.total.toLocaleString()}</strong>
+      </div>`
+    ).join('');
+  }
+  document.getElementById('exportModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('exportModal').classList.remove('open');
+}
+
+function downloadCSV() {
+  if (!orders.length) { showToast('No orders to export yet.'); return; }
+  const headers = ['Order ID','Date','Name','Phone','City','Address','Product','Qty','Unit Price','Total','Notes','Status'];
+  const rows = orders.map(o => [
+    o.orderId, o.date, o.name, o.phone, o.city,
+    `"${o.address}"`, o.product, o.qty, o.unitPrice, o.total,
+    `"${o.note}"`, o.status
+  ]);
+  const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `UFRAG_Orders_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  closeModal();
+  showToast('CSV downloaded — paste into your Excel tracker ✓');
+}
+
+// ── TOAST ──────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
